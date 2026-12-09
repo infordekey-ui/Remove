@@ -722,19 +722,16 @@
 
 <div class="container">
 
-    <!-- ─── HEADER ─── -->
+    <!-- ─── HEADER (only 2 menus) ─── -->
     <header>
-        <a href="#" class="logo-wrap">
+        <a href="index.html" class="logo-wrap">
             <img src="pic/logo.jpg" alt="Funanshop" class="logo-icon" />
             <span class="logo-text">Funanshop</span>
         </a>
 
         <nav class="nav-links" aria-label="Main navigation">
-            <a href="#" class="active"><i class="fas fa-home"></i> Home</a>
-            <a href="#canvas"><i class="fas fa-paintbrush"></i> Canvas</a>
-            <a href="#features"><i class="fas fa-star"></i> Features</a>
-            <a href="#power"><i class="fas fa-chart-simple"></i> 70%</a>
-            <a href="#download"><i class="fas fa-download"></i> Download</a>
+            <a href="index.html" class="active"><i class="fas fa-house"></i> Funanshop Menu</a>
+            <a href="hoter-chat.html"><i class="fas fa-comments"></i> Hoter Chat</a>
         </nav>
     </header>
 
@@ -742,11 +739,7 @@
     <section class="hero">
         <div class="hero-badge">
             <span class="dot-pulse"></span>
-            v1.0.0 · Androids · off
-            v2.0 . Android. off
-            latest . Android v2.3
-            release 02-12-2026-11:00 PM
-            
+            v2.3 · Android · release 02-12-2026 11:00 PM
         </div>
 
         <h1>
@@ -770,7 +763,7 @@
                     <div class="meta">
                         <span><i class="fas fa-hdd"></i> 22 MB</span>
                         <span><i class="fab fa-android"></i> Android 7.0+</span>
-                        <span><i class="fas fa-tag"></i> v1.0.0</span>
+                        <span><i class="fas fa-tag"></i> v2.3</span>
                         <span><i class="fas fa-gift"></i> Free</span>
                     </div>
                 </div>
@@ -987,32 +980,15 @@
         setTimeout(() => showToast('✅ Downloading FS.apk — check your browser!'), 700);
     });
 
-    /* ── Smooth scroll for nav ── */
+    /* ── Smooth scroll for in-page anchors only ── */
     document.querySelectorAll('.nav-links a').forEach(link => {
         link.addEventListener('click', (e) => {
             const href = link.getAttribute('href');
-            if (href && href.startsWith('#')) {
+            if (href && href.startsWith('#') && href.length > 1) {
                 e.preventDefault();
                 const target = document.querySelector(href);
                 if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
-                link.classList.add('active');
             }
-        });
-    });
-
-    /* ── Active nav on scroll ── */
-    const sections = document.querySelectorAll('section[id]');
-    const navLinks = document.querySelectorAll('.nav-links a');
-
-    window.addEventListener('scroll', () => {
-        let current = '';
-        sections.forEach(section => {
-            if (window.scrollY >= section.offsetTop - 140) current = section.getAttribute('id');
-        });
-        navLinks.forEach(link => {
-            link.classList.remove('active');
-            if (link.getAttribute('href') === '#' + current) link.classList.add('active');
         });
     });
 
